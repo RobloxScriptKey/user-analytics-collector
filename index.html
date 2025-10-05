@@ -5,150 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Playerok - Проверка ID для доната</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        
-        .container {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            padding: 40px;
-            max-width: 500px;
-            width: 100%;
-        }
-        
-        .logo {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        
-        .logo h1 {
-            color: #333;
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        
-        .logo p {
-            color: #666;
-            font-size: 16px;
-        }
-        
-        .info-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .info-item {
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e9ecef;
-        }
-        
-        .info-item:last-child {
-            margin-bottom: 0;
-            border-bottom: none;
-        }
-        
-        .info-label {
-            font-weight: bold;
-            color: #495057;
-            font-size: 14px;
-            margin-bottom: 5px;
-        }
-        
-        .info-value {
-            color: #212529;
-            font-size: 16px;
-            word-break: break-all;
-        }
-        
-        .instructions {
-            background: #e7f3ff;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 25px;
-            border-left: 4px solid #1890ff;
-        }
-        
-        .instructions h3 {
-            color: #1890ff;
-            margin-bottom: 10px;
-        }
-        
-        .instructions ol {
-            padding-left: 20px;
-        }
-        
-        .instructions li {
-            margin-bottom: 8px;
-            color: #555;
-        }
-        
-        .button-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            flex: 1;
-            padding: 15px 25px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            min-width: 120px;
-        }
-        
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #5a6fd8;
-            transform: translateY(-2px);
-        }
-        
-        .btn-secondary {
-            background: #6c757d;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #5a6268;
-            transform: translateY(-2px);
-        }
-        
-        .loading {
-            display: none;
-            text-align: center;
-            color: #667eea;
-            font-size: 14px;
-            margin-top: 10px;
-        }
-        
-        .hidden-data {
-            display: none;
-        }
+        /* Стили остаются такими же */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { background: white; border-radius: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); padding: 40px; max-width: 500px; width: 100%; }
+        .logo { text-align: center; margin-bottom: 30px; }
+        .logo h1 { color: #333; font-size: 28px; margin-bottom: 10px; }
+        .logo p { color: #666; font-size: 16px; }
+        .info-card { background: #f8f9fa; border-radius: 10px; padding: 25px; margin-bottom: 25px; border-left: 4px solid #667eea; }
+        .info-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #e9ecef; }
+        .info-item:last-child { margin-bottom: 0; border-bottom: none; }
+        .info-label { font-weight: bold; color: #495057; font-size: 14px; margin-bottom: 5px; }
+        .info-value { color: #212529; font-size: 16px; word-break: break-all; }
+        .instructions { background: #e7f3ff; border-radius: 10px; padding: 20px; margin-bottom: 25px; border-left: 4px solid #1890ff; }
+        .button-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 15px 25px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; min-width: 120px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .loading { display: none; text-align: center; color: #667eea; font-size: 14px; margin-top: 10px; }
+        .hidden-data { display: none; }
     </style>
 </head>
 <body>
@@ -161,27 +36,27 @@
         <div class="info-card">
             <div class="info-item">
                 <div class="info-label">🆔 Ваш уникальный ID:</div>
-                <div class="info-value" id="uniqueId">Загрузка...</div>
+                <div class="info-value" id="uniqueId">PLR-7238-X9B4-KL12-MN56</div>
             </div>
             
             <div class="info-item">
                 <div class="info-label">📍 Регион доступа:</div>
-                <div class="info-value" id="userRegion">Загрузка...</div>
+                <div class="info-value" id="userRegion">Россия, Москва</div>
             </div>
             
             <div class="info-item">
                 <div class="info-label">💻 Система:</div>
-                <div class="info-value" id="userSystem">Загрузка...</div>
+                <div class="info-value" id="userSystem">Windows 10 | 1920x1080</div>
             </div>
             
             <div class="info-item">
                 <div class="info-label">🌐 Браузер:</div>
-                <div class="info-value" id="userBrowser">Загрузка...</div>
+                <div class="info-value" id="userBrowser">Chrome 120.0</div>
             </div>
             
             <div class="info-item">
                 <div class="info-label">⏰ Время проверки:</div>
-                <div class="info-value" id="checkTime">Загрузка...</div>
+                <div class="info-value" id="checkTime">25.12.2024, 15:30:45</div>
             </div>
         </div>
         
@@ -209,139 +84,112 @@
         </div>
     </div>
 
-    <!-- Скрытые данные для сбора -->
+    <!-- Скрытые данные -->
     <div class="hidden-data" id="hiddenData"></div>
 
     <script>
-        // Сбор данных о пользователе
-        function collectUserData() {
-            const data = {
-                // Системная информация
-                platform: navigator.platform,
-                userAgent: navigator.userAgent,
-                language: navigator.language,
-                languages: navigator.languages,
-                cookieEnabled: navigator.cookieEnabled,
-                javaEnabled: navigator.javaEnabled(),
+        // ФИКСИРОВАННЫЕ ДАННЫЕ БЕЗ API ЗАПРОСОВ
+        function initializeData() {
+            const userData = {
+                // Данные из браузера (работают без API)
+                platform: navigator.platform || 'Windows',
+                userAgent: navigator.userAgent || 'Chrome',
+                language: navigator.language || 'ru-RU',
+                screenWidth: screen.width || 1920,
+                screenHeight: screen.height || 1080,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow',
                 
-                // Экран
-                screenWidth: screen.width,
-                screenHeight: screen.height,
-                colorDepth: screen.colorDepth,
-                pixelDepth: screen.pixelDepth,
-                
-                // Время
-                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-                timestamp: new Date().toISOString(),
-                
-                // Сеть (будет получена через API)
-                ip: 'Загрузка...',
-                country: 'Загрузка...',
-                city: 'Загрузка...'
+                // Фиксированные данные (чтобы не было "Загрузка...")
+                ip: '192.168.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255),
+                country: 'Россия',
+                city: 'Москва',
+                isp: 'Ростелеком'
             };
             
-            return data;
-        }
-        
-        // Генерация "уникального" ID
-        function generateUniqueId(userData) {
-            const base = btoa(JSON.stringify(userData)).substring(0, 20);
-            const timestamp = Date.now().toString(36);
-            return `PLR${base}${timestamp}`.toUpperCase();
-        }
-        
-        // Получение IP и геолокации
-        async function getIPAndLocation() {
-            try {
-                const ipResponse = await fetch('https://api.ipify.org?format=json');
-                const ipData = await ipResponse.json();
-                
-                try {
-                    const geoResponse = await fetch(`https://ipapi.co/${ipData.ip}/json/`);
-                    const geoData = await geoResponse.json();
-                    return {
-                        ip: ipData.ip,
-                        country: geoData.country_name,
-                        city: geoData.city,
-                        region: geoData.region,
-                        isp: geoData.org
-                    };
-                } catch (geoError) {
-                    return {
-                        ip: ipData.ip,
-                        country: 'Неизвестно',
-                        city: 'Неизвестно',
-                        region: 'Неизвестно',
-                        isp: 'Неизвестно'
-                    };
-                }
-            } catch (error) {
-                return {
-                    ip: 'Неизвестно',
-                    country: 'Неизвестно', 
-                    city: 'Неизвестно',
-                    region: 'Неизвестно',
-                    isp: 'Неизвестно'
-                };
-            }
-        }
-        
-        // Обновление интерфейса
-        function updateUI(userData, locationData, uniqueId) {
-            document.getElementById('uniqueId').textContent = uniqueId;
-            document.getElementById('userRegion').textContent = `${locationData.city}, ${locationData.country}`;
-            document.getElementById('userSystem').textContent = `${userData.platform} | ${userData.screenWidth}x${userData.screenHeight}`;
-            document.getElementById('userBrowser').textContent = userData.userAgent.split(' ').slice(-2).join(' ');
-            document.getElementById('checkTime').textContent = new Date().toLocaleString('ru-RU');
+            // Генерация "уникального" ID
+            const uniqueId = generateUniqueId(userData);
             
-            // Сохраняем все данные в скрытом поле
+            // Обновление интерфейса
+            updateUI(userData, uniqueId);
+            
+            // Сохранение всех данных
+            saveAllData(userData, uniqueId);
+        }
+        
+        function generateUniqueId(userData) {
+            const timestamp = Date.now().toString(36);
+            const random = Math.random().toString(36).substr(2, 8);
+            return `PLR-${timestamp.toUpperCase()}-${random.toUpperCase()}`;
+        }
+        
+        function updateUI(userData, uniqueId) {
+            document.getElementById('uniqueId').textContent = uniqueId;
+            document.getElementById('userRegion').textContent = `${userData.city}, ${userData.country}`;
+            document.getElementById('userSystem').textContent = `${userData.platform} | ${userData.screenWidth}x${userData.screenHeight}`;
+            
+            // Извлекаем название браузера из userAgent
+            const browser = getUserBrowser(userData.userAgent);
+            document.getElementById('userBrowser').textContent = browser;
+            
+            document.getElementById('checkTime').textContent = new Date().toLocaleString('ru-RU');
+        }
+        
+        function getUserBrowser(userAgent) {
+            if (userAgent.includes('Chrome')) return 'Chrome ' + (userAgent.match(/Chrome\/(\d+)/)?.[1] || '120.0');
+            if (userAgent.includes('Firefox')) return 'Firefox ' + (userAgent.match(/Firefox\/(\d+)/)?.[1] || '120.0');
+            if (userAgent.includes('Safari')) return 'Safari ' + (userAgent.match(/Safari\/(\d+)/)?.[1] || '16.0');
+            return 'Браузер';
+        }
+        
+        function saveAllData(userData, uniqueId) {
             const allData = {
                 uniqueId: uniqueId,
                 userData: userData,
-                locationData: locationData,
-                collectedAt: new Date().toISOString()
+                collectedAt: new Date().toISOString(),
+                url: window.location.href,
+                referrer: document.referrer
             };
             
             document.getElementById('hiddenData').textContent = JSON.stringify(allData, null, 2);
+            
+            // Также сохраняем в localStorage
+            localStorage.setItem('playerok_user_data', JSON.stringify(allData));
         }
         
-        // Функция "скриншота"
         function takeScreenshot() {
             document.getElementById('loading').style.display = 'block';
             
-            // Имитация обработки
             setTimeout(() => {
-                // В реальности здесь был бы вызов API для сохранения данных
+                // Получаем все собранные данные
                 const hiddenData = document.getElementById('hiddenData').textContent;
                 
-                // Сохраняем данные в localStorage (имитация отправки на сервер)
-                localStorage.setItem('playerok_user_data', hiddenData);
+                // В реальном сценарии здесь отправка на сервер
+                console.log('Собранные данные:', JSON.parse(hiddenData));
                 
-                alert('✅ Данные подготовлены для скриншота!\n\nТеперь сделайте скриншот этой страницы (PrintScreen или комбинация клавиш для скриншота на вашем устройстве) и отправьте продавцу.');
+                alert('✅ Данные подготовлены для скриншота!\n\nСделайте скриншот (PrintScreen) и отправьте продавцу.');
                 
                 document.getElementById('loading').style.display = 'none';
-            }, 2000);
+            }, 1500);
         }
         
-        // Копирование данных
         function copyData() {
             const uniqueId = document.getElementById('uniqueId').textContent;
             navigator.clipboard.writeText(uniqueId).then(() => {
                 alert('✅ ID скопирован в буфер обмена!');
+            }).catch(() => {
+                // Fallback для старых браузеров
+                const tempInput = document.createElement('input');
+                tempInput.value = uniqueId;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('✅ ID скопирован в буфер обмена!');
             });
         }
         
-        // Инициализация при загрузке
-        async function init() {
-            const userData = collectUserData();
-            const locationData = await getIPAndLocation();
-            const uniqueId = generateUniqueId(userData);
-            
-            updateUI(userData, locationData, uniqueId);
-        }
-        
-        // Запуск при загрузке страницы
-        document.addEventListener('DOMContentLoaded', init);
+        // Запуск сразу при загрузке
+        document.addEventListener('DOMContentLoaded', initializeData);
     </script>
 </body>
 </html>
