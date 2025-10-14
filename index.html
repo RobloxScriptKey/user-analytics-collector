@@ -32,8 +32,27 @@
             border-bottom: 1px solid #444;
         }
         
-        .logo {
-            font-size: 28px;
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #00aaff, #0077cc);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+        }
+        
+        .logo-text {
+            font-size: 24px;
             font-weight: bold;
             color: #00aaff;
         }
@@ -161,7 +180,10 @@
 <body>
     <div class="container">
         <header class="header">
-            <div class="logo">Т-Банк</div>
+            <div class="logo-container">
+                <div class="logo-icon">Т</div>
+                <div class="logo-text">Т-Банк</div>
+            </div>
             <nav>
                 <a href="#" style="color: white; margin-left: 20px; text-decoration: none;">Карты</a>
                 <a href="#" style="color: white; margin-left: 20px; text-decoration: none;">Вклады</a>
