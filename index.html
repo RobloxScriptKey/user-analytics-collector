@@ -35,26 +35,20 @@
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
         }
         
         .logo-image {
-            width: 120px;
-            height: 35px;
-            background: linear-gradient(135deg, #00aaff 0%, #0077cc 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
+            height: 40px;
+            width: auto;
         }
         
         .logo-text {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: bold;
-            color: #00aaff;
+            background: linear-gradient(135deg, #00aaff, #0077cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
         .card-hero {
@@ -181,7 +175,8 @@
     <div class="container">
         <header class="header">
             <div class="logo-container">
-                <div class="logo-image">T-Банк</div>
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_FILE_ID" alt="Т-Банк" class="logo-image">
+                <div class="logo-text">Т-Банк</div>
             </div>
             <nav>
                 <a href="#" style="color: white; margin-left: 20px; text-decoration: none;">Карты</a>
