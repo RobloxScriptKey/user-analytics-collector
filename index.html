@@ -102,6 +102,21 @@
             display: inline-block;
         }
         
+        .telegram-button {
+            background: #0088cc;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px 0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
         .stats {
             display: flex;
             justify-content: space-around;
@@ -115,31 +130,12 @@
             font-weight: bold;
         }
         
-        .email-capture {
+        .support-section {
             background: #222;
-            padding: 30px;
+            padding: 40px;
             border-radius: 15px;
             margin: 40px 0;
             text-align: center;
-        }
-        
-        .email-input {
-            padding: 12px 20px;
-            width: 300px;
-            border: none;
-            border-radius: 8px;
-            margin-right: 10px;
-            font-size: 16px;
-        }
-        
-        .subscribe-btn {
-            padding: 12px 25px;
-            background: #00aaff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
         }
         
         .countdown-timer {
@@ -166,6 +162,17 @@
             animation: slideIn 0.3s ease-out;
         }
         
+        .telegram-username {
+            background: #0088cc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 18px;
+            display: inline-block;
+            margin: 10px 0;
+            text-decoration: none;
+        }
+        
         @keyframes slideIn {
             from { transform: translateX(100%); }
             to { transform: translateX(0); }
@@ -176,7 +183,7 @@
     <div class="container">
         <header class="header">
             <div class="logo-container">
-                <!-- Вариант 1: SVG логотип -->
+                <!-- SVG логотип -->
                 <svg width="45" height="45" viewBox="0 0 45 45" class="logo-image">
                     <rect width="45" height="45" rx="10" fill="url(#grad)"/>
                     <text x="22.5" y="28" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="20">T</text>
@@ -192,7 +199,7 @@
             <nav>
                 <a href="#" style="color: white; margin-left: 20px; text-decoration: none;">Карты</a>
                 <a href="#" style="color: white; margin-left: 20px; text-decoration: none;">Вклады</a>
-                <a href="#" style="color: white; margin-left: 20px; text-decoration: none;">Помощь</a>
+                <a href="#support" style="color: white; margin-left: 20px; text-decoration: none;">Поддержка</a>
             </nav>
         </header>
 
@@ -246,20 +253,47 @@
             </div>
             <div>
                 <div class="stat-number">24/7</div>
-                <p>Поддержка</p>
+                <p>Поддержка в Telegram</p>
             </div>
         </section>
 
-        <!-- Форма захвата email -->
-        <section class="email-capture">
-            <h3 style="margin-bottom: 20px;">Узнайте о специальных предложениях первыми!</h3>
-            <div>
-                <input type="email" class="email-input" placeholder="Ваш email" id="userEmail">
-                <button class="subscribe-btn" onclick="subscribeEmail()">Подписаться</button>
-            </div>
-            <p style="margin-top: 15px; opacity: 0.8; font-size: 14px;">
-                Мы отправим вам ссылку на получение бонуса
+        <!-- Секция поддержки в Telegram -->
+        <section id="support" class="support-section">
+            <h2 style="margin-bottom: 20px;">💬 Нужна помощь? Пишите в Telegram!</h2>
+            <p style="font-size: 18px; margin-bottom: 20px; opacity: 0.9;">
+                Наша поддержка ответит на все вопросы о карте Black<br>
+                и поможет с оформлением заявки
             </p>
+            
+            <div style="margin: 30px 0;">
+                <a href="https://t.me/landishiRos" class="telegram-button" target="_blank">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.191c-.174.761-1.408 6.781-1.999 9.022-.204.781-.604 1.042-.992 1.067-.843.054-1.484-.556-2.301-1.091-1.276-.812-1.997-1.317-3.234-2.11-1.431-.9-.504-1.392.313-2.198.214-.214 3.857-3.522 3.93-3.822.008-.032.015-.151-.072-.214-.087-.062-.215-.041-.308-.024-.132.028-2.202 1.389-6.221 4.078-.589.397-1.123.59-1.601.58-.526-.011-1.539-.297-2.292-.542-.923-.301-1.657-.46-1.593-.97.033-.256.395-.518 1.086-.785 4.162-1.772 6.945-2.947 8.351-3.526 3.984-1.647 4.815-1.93 5.359-1.936.114-.001.37.027.536.161.132.106.169.25.186.35.017.1.037.33.02.511z"/>
+                    </svg>
+                    Написать в поддержку
+                </a>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <p style="margin-bottom: 10px; opacity: 0.8;">Или скопируйте username:</p>
+                <div class="telegram-username" onclick="copyUsername()">
+                    @landishiRos
+                </div>
+                <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">
+                    Нажмите чтобы скопировать
+                </p>
+            </div>
+            
+            <div style="margin-top: 30px; background: #333; padding: 20px; border-radius: 10px;">
+                <h3 style="margin-bottom: 15px;">📋 Что можно спросить?</h3>
+                <div style="text-align: left; display: inline-block;">
+                    <p>✅ Помощь с оформлением карты</p>
+                    <p>✅ Условия получения бонуса</p>
+                    <p>✅ Вопросы по кешбэку и страховкам</p>
+                    <p>✅ Проблемы с активацией карты</p>
+                    <p>✅ Любые другие вопросы</p>
+                </div>
+            </div>
         </section>
 
         <section style="text-align: center; margin: 60px 0;">
@@ -281,6 +315,23 @@
     </div>
 
     <script>
+        // Функция копирования username
+        function copyUsername() {
+            const username = '@landishiRos';
+            navigator.clipboard.writeText(username).then(function() {
+                alert('Username @landishiRos скопирован!');
+            }, function() {
+                // Fallback для старых браузеров
+                const tempInput = document.createElement('input');
+                tempInput.value = username;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('Username @landishiRos скопирован!');
+            });
+        }
+
         // Счетчик для социального доказательства
         let userCount = 500;
         setInterval(() => {
@@ -329,41 +380,6 @@
             }, 4000);
         }
 
-        // Обработка подписки на email
-        function subscribeEmail() {
-            const email = document.getElementById('userEmail').value;
-            if (email && email.includes('@')) {
-                alert('Ссылка на получение бонуса отправлена на ваш email!');
-                document.getElementById('userEmail').value = '';
-                
-                // Сохраняем email в localStorage
-                let emails = JSON.parse(localStorage.getItem('subscribedEmails') || '[]');
-                emails.push(email);
-                localStorage.setItem('subscribedEmails', JSON.stringify(emails));
-            } else {
-                alert('Пожалуйста, введите корректный email адрес');
-            }
-        }
-
-        // Трекер кликов по реферальным ссылкам
-        document.querySelectorAll('.cta-button').forEach(button => {
-            button.addEventListener('click', function() {
-                // Логируем клик
-                const clickData = {
-                    timestamp: new Date().toISOString(),
-                    source: 'website',
-                    userAgent: navigator.userAgent
-                };
-                
-                // Сохраняем в localStorage
-                let clicks = JSON.parse(localStorage.getItem('referralClicks') || '[]');
-                clicks.push(clickData);
-                localStorage.setItem('referralClicks', JSON.stringify(clicks));
-                
-                console.log('Реферальная ссылка активирована:', clickData);
-            });
-        });
-
         // Запуск всех функций при загрузке страницы
         document.addEventListener('DOMContentLoaded', function() {
             startCountdown();
@@ -373,12 +389,6 @@
             
             // Новые уведомления каждые 15-30 секунд
             setInterval(showNotification, 15000 + Math.random() * 15000);
-            
-            // Показываем количество подписанных email
-            const savedEmails = JSON.parse(localStorage.getItem('subscribedEmails') || '[]');
-            if (savedEmails.length > 0) {
-                console.log(`Подписанные email: ${savedEmails.length}`);
-            }
         });
     </script>
 </body>
