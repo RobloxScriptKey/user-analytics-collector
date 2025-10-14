@@ -39,8 +39,9 @@
         }
         
         .logo-image {
-            height: 40px;
+            height: 45px;
             width: auto;
+            border-radius: 8px;
         }
         
         .logo-text {
@@ -175,7 +176,17 @@
     <div class="container">
         <header class="header">
             <div class="logo-container">
-                <img src="https://drive.google.com/uc?export=view&id=YOUR_FILE_ID" alt="Т-Банк" class="logo-image">
+                <!-- Вариант 1: SVG логотип -->
+                <svg width="45" height="45" viewBox="0 0 45 45" class="logo-image">
+                    <rect width="45" height="45" rx="10" fill="url(#grad)"/>
+                    <text x="22.5" y="28" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="20">T</text>
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00aaff"/>
+                            <stop offset="100%" stop-color="#0077cc"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
                 <div class="logo-text">Т-Банк</div>
             </div>
             <nav>
